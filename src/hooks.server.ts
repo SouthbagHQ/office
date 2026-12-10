@@ -3,8 +3,10 @@ import { dev } from '$app/environment';
 import { decodeSession, getSessionCookie } from '$lib/server/session';
 import type { Handle } from '@sveltejs/kit';
 import { centralStatus, FROZEN_TEXT, STATUS_UNKNOWN_TEXT } from '$lib/server/identity';
+import { configurePile } from '$lib/server/palantir';
 
 export const handle: Handle = async ({ event, resolve }) => {
+  configurePile(env.PILE_INGEST_TOKEN);
   const sessionSecret = env.SESSION_SECRET || (dev ? 'southbag-office-development-session-secret-only' : '');
   event.locals.user = await decodeSession(getSessionCookie(event.cookies), sessionSecret);
 
